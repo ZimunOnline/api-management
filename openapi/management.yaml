@@ -1,0 +1,2159 @@
+openapi: 3.1.0
+info:
+  title: Zimun Management API
+  version: 1.0.0
+  description: Management subset of the Zimun public API (https://api.zimun.online/openapi.json).
+servers:
+- url: https://api.zimun.online
+paths:
+  /api/v1/manage/appointments:
+    get:
+      tags:
+      - Manage Appointments
+      summary: List Manage Appointments
+      operationId: list_manage_appointments__api_v1_manage_appointments_GET
+      parameters:
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Page Size
+      - name: page_token
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Token
+      - name: team_member_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Team Member Id
+      - name: service_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Service Id
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+      - name: start_from
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Start From
+      - name: start_to
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Start To
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppointmentsListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:appointments:read
+  /api/v1/manage/appointments/{appointment_id}:
+    get:
+      tags:
+      - Manage Appointments
+      summary: Get Manage Appointment
+      operationId: get_manage_appointment__api_v1_manage_appointments_appointment_id_GET
+      parameters:
+      - name: appointment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Appointment Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageAppointmentResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:appointments:read
+  /api/v1/manage/appointments/{appointment_id}/cancel:
+    post:
+      tags:
+      - Manage Appointments
+      summary: Post Manage Cancel Appointment
+      operationId: post_manage_cancel_appointment__api_v1_manage_appointments_appointment_id_cancel_POST
+      parameters:
+      - name: appointment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Appointment Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageAppointmentResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:appointments:write
+  /api/v1/manage/appointments/{appointment_id}/reschedule:
+    post:
+      tags:
+      - Manage Appointments
+      summary: Post Manage Reschedule Appointment
+      operationId: post_manage_reschedule_appointment__api_v1_manage_appointments_appointment_id_reschedule_POST
+      parameters:
+      - name: appointment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Appointment Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManageAppointmentRescheduleRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageAppointmentResponse'
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageErrorResponse'
+          description: Conflict
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:appointments:write
+  /api/v1/manage/appointments/{appointment_id}/attendance:
+    post:
+      tags:
+      - Manage Appointments
+      summary: Post Manage Appointment Attendance
+      operationId: post_manage_appointment_attendance__api_v1_manage_appointments_appointment_id_attendance_POST
+      parameters:
+      - name: appointment_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Appointment Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentAttendanceRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageAppointmentResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:appointments:write
+  /api/v1/manage/organization:
+    get:
+      tags:
+      - Manage Organization
+      summary: Get Manage Organization
+      operationId: get_manage_organization__api_v1_manage_organization_GET
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageErrorResponse'
+      security:
+      - oauth_client_credentials:
+        - manage:organization:read
+    patch:
+      tags:
+      - Manage Organization
+      summary: Patch Manage Organization
+      operationId: patch_manage_organization__api_v1_manage_organization_PATCH
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrganizationPatchRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrganizationResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:organization:write
+  /api/v1/manage/team-members:
+    get:
+      tags:
+      - Manage Team
+      summary: List Manage Team Members
+      operationId: list_manage_team_members__api_v1_manage_team-members_GET
+      parameters:
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Page Size
+      - name: page_token
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Token
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamMembersListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:team:read
+    post:
+      tags:
+      - Manage Team
+      summary: Post Manage Team Member
+      operationId: post_manage_team_member__api_v1_manage_team-members_POST
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeamMemberCreateRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamMemberResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:team:write
+  /api/v1/manage/team-members/{member_id}:
+    get:
+      tags:
+      - Manage Team
+      summary: Get Manage Team Member
+      operationId: get_manage_team_member__api_v1_manage_team-members_member_id_GET
+      parameters:
+      - name: member_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Member Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamMemberResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:team:read
+    patch:
+      tags:
+      - Manage Team
+      summary: Patch Manage Team Member
+      operationId: patch_manage_team_member__api_v1_manage_team-members_member_id_PATCH
+      parameters:
+      - name: member_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Member Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeamMemberPatchRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamMemberResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:team:write
+    delete:
+      tags:
+      - Manage Team
+      summary: Delete Manage Team Member
+      operationId: delete_manage_team_member__api_v1_manage_team-members_member_id_DELETE
+      parameters:
+      - name: member_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Member Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:team:write
+  /api/v1/manage/services:
+    get:
+      tags:
+      - Manage Services
+      summary: List Manage Services
+      operationId: list_manage_services__api_v1_manage_services_GET
+      parameters:
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Page Size
+      - name: page_token
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Token
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServicesListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:services:read
+    post:
+      tags:
+      - Manage Services
+      summary: Post Manage Service
+      operationId: post_manage_service__api_v1_manage_services_POST
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceCreateRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageServiceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:services:write
+  /api/v1/manage/services/{service_id}:
+    get:
+      tags:
+      - Manage Services
+      summary: Get Manage Service
+      operationId: get_manage_service__api_v1_manage_services_service_id_GET
+      parameters:
+      - name: service_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Service Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageServiceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:services:read
+    patch:
+      tags:
+      - Manage Services
+      summary: Patch Manage Service
+      operationId: patch_manage_service__api_v1_manage_services_service_id_PATCH
+      parameters:
+      - name: service_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Service Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServicePatchRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageServiceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:services:write
+    delete:
+      tags:
+      - Manage Services
+      summary: Delete Manage Service
+      operationId: delete_manage_service__api_v1_manage_services_service_id_DELETE
+      parameters:
+      - name: service_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Service Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:services:write
+  /api/v1/manage/resources:
+    get:
+      tags:
+      - Manage Resources
+      summary: List Manage Resources
+      operationId: list_manage_resources__api_v1_manage_resources_GET
+      parameters:
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Page Size
+      - name: page_token
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Token
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourcesListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:resources:read
+    post:
+      tags:
+      - Manage Resources
+      summary: Post Manage Resource
+      operationId: post_manage_resource__api_v1_manage_resources_POST
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResourceCreateRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageResourceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:resources:write
+  /api/v1/manage/resources/{resource_id}:
+    get:
+      tags:
+      - Manage Resources
+      summary: Get Manage Resource
+      operationId: get_manage_resource__api_v1_manage_resources_resource_id_GET
+      parameters:
+      - name: resource_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Resource Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageResourceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:resources:read
+    patch:
+      tags:
+      - Manage Resources
+      summary: Patch Manage Resource
+      operationId: patch_manage_resource__api_v1_manage_resources_resource_id_PATCH
+      parameters:
+      - name: resource_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Resource Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResourcePatchRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManageResourceResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:resources:write
+    delete:
+      tags:
+      - Manage Resources
+      summary: Delete Manage Resource
+      operationId: delete_manage_resource__api_v1_manage_resources_resource_id_DELETE
+      parameters:
+      - name: resource_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Resource Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:resources:write
+  /api/v1/manage/resources/{resource_id}/utilization:
+    get:
+      tags:
+      - Manage Resources
+      summary: Get Manage Resource Utilization
+      description: 'List the upcoming time windows in which a pool resource has more overlapping bookings than
+
+        its capacity.
+
+
+        The response is a JSON object with "resource_id", "capacity" and "oversubscribed_windows".
+
+        Each window has "start_at" and "end_at" (ISO 8601 date-times), "peak_count" (how many
+
+        bookings overlap in that window) and "capacity". Windows that have already ended are not
+
+        included. An empty list means the pool stays within capacity. A resource with a quantity of 1
+
+        always returns an empty list, because a second booking of the same time is refused for it.'
+      operationId: get_manage_resource_utilization__api_v1_manage_resources_resource_id_utilization_GET
+      parameters:
+      - name: resource_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Resource Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:resources:read
+  /api/v1/manage/settings:
+    get:
+      tags:
+      - Manage Settings
+      summary: Get Manage Settings
+      operationId: get_manage_settings__api_v1_manage_settings_GET
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettingsResponse'
+      security:
+      - oauth_client_credentials:
+        - manage:settings:read
+  /api/v1/manage/settings/mcp:
+    get:
+      tags:
+      - Manage Settings
+      summary: Get Manage Settings Mcp
+      operationId: get_manage_settings_mcp__api_v1_manage_settings_mcp_GET
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MCPSettingsResponse'
+      security:
+      - oauth_client_credentials:
+        - manage:settings:read
+    patch:
+      tags:
+      - Manage Settings
+      summary: Patch Manage Settings Mcp
+      operationId: patch_manage_settings_mcp__api_v1_manage_settings_mcp_PATCH
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MCPSettingsPatchRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MCPSettingsResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:settings:write
+  /api/v1/manage/api-clients:
+    get:
+      tags:
+      - Manage API Clients
+      summary: List Manage Api Clients
+      operationId: list_manage_api_clients__api_v1_manage_api-clients_GET
+      parameters:
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Page Size
+      - name: page_token
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Token
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIClientsListResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:api_clients:read
+    post:
+      tags:
+      - Manage API Clients
+      summary: Post Manage Api Client
+      operationId: post_manage_api_client__api_v1_manage_api-clients_POST
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/APIClientCreateRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIClientResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:api_clients:write
+  /api/v1/manage/api-clients/{client_id}:
+    patch:
+      tags:
+      - Manage API Clients
+      summary: Patch Manage Api Client
+      operationId: patch_manage_api_client__api_v1_manage_api-clients_client_id_PATCH
+      parameters:
+      - name: client_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Client Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/APIClientPatchRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIClientResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:api_clients:write
+    delete:
+      tags:
+      - Manage API Clients
+      summary: Delete Manage Api Client
+      operationId: delete_manage_api_client__api_v1_manage_api-clients_client_id_DELETE
+      parameters:
+      - name: client_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Client Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:api_clients:write
+  /api/v1/manage/api-clients/{client_id}/rotate-secret:
+    post:
+      tags:
+      - Manage API Clients
+      summary: Post Manage Api Client Rotate Secret
+      operationId: post_manage_api_client_rotate_secret__api_v1_manage_api-clients_client_id_rotate-secret_POST
+      parameters:
+      - name: client_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Client Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APIClientResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - oauth_client_credentials:
+        - manage:api_clients:write
+components:
+  schemas:
+    APIClientCreateRequest:
+      properties:
+        label:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Label
+        client_type:
+          type: string
+          title: Client Type
+          default: booking
+        scopes:
+          items:
+            type: string
+          type: array
+          title: Scopes
+          default: []
+        active:
+          type: boolean
+          title: Active
+          default: true
+      additionalProperties: false
+      type: object
+      title: APIClientCreateRequest
+    APIClientPatchRequest:
+      properties:
+        label:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Label
+        client_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Client Type
+        scopes:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Scopes
+        active:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Active
+      additionalProperties: false
+      type: object
+      title: APIClientPatchRequest
+    APIClientResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        label:
+          type: string
+          title: Label
+        client_type:
+          type: string
+          title: Client Type
+          default: booking
+        scopes:
+          items:
+            type: string
+          type: array
+          title: Scopes
+          default: []
+        active:
+          type: boolean
+          title: Active
+        created_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Created At
+        client_secret:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Client Secret
+      type: object
+      required:
+      - id
+      - label
+      - active
+      title: APIClientResponse
+    APIClientsListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/APIClientResponse'
+          type: array
+          title: Items
+        next_page_token:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Page Token
+      type: object
+      required:
+      - items
+      title: APIClientsListResponse
+    AppointmentAttendanceRequest:
+      properties:
+        attendance_status:
+          type: string
+          title: Attendance Status
+      additionalProperties: false
+      type: object
+      required:
+      - attendance_status
+      title: AppointmentAttendanceRequest
+    AppointmentsListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ManageAppointmentResponse'
+          type: array
+          title: Items
+        next_page_token:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Page Token
+      type: object
+      required:
+      - items
+      title: AppointmentsListResponse
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    MCPSettingsPatchRequest:
+      properties:
+        mcp_enabled:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Mcp Enabled
+        mcp_read_only:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Mcp Read Only
+        mcp_manage_enabled:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Mcp Manage Enabled
+        mcp_manage_read_only:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Mcp Manage Read Only
+      additionalProperties: false
+      type: object
+      title: MCPSettingsPatchRequest
+    MCPSettingsResponse:
+      properties:
+        mcp_enabled:
+          type: boolean
+          title: Mcp Enabled
+        mcp_read_only:
+          type: boolean
+          title: Mcp Read Only
+        mcp_manage_enabled:
+          type: boolean
+          title: Mcp Manage Enabled
+        mcp_manage_read_only:
+          type: boolean
+          title: Mcp Manage Read Only
+      type: object
+      required:
+      - mcp_enabled
+      - mcp_read_only
+      - mcp_manage_enabled
+      - mcp_manage_read_only
+      title: MCPSettingsResponse
+    ManageErrorResponse:
+      properties:
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+      - detail
+      title: ManageErrorResponse
+    OrganizationPatchRequest:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        timezone:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Timezone
+        locale:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Locale
+        address:
+          anyOf:
+          - type: object
+          - type: 'null'
+          title: Address
+      additionalProperties: false
+      type: object
+      title: OrganizationPatchRequest
+    OrganizationResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        timezone:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Timezone
+        locale:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Locale
+        address:
+          anyOf:
+          - type: object
+          - type: 'null'
+          title: Address
+      type: object
+      required:
+      - id
+      title: OrganizationResponse
+    ResourceCreateRequest:
+      properties:
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        used_in_services:
+          items:
+            type: string
+          type: array
+          title: Used In Services
+          default: []
+        quantity:
+          type: integer
+          title: Quantity
+          default: 1
+        price_per_hour_cents:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Price Per Hour Cents
+        price_is_exact:
+          type: boolean
+          title: Price Is Exact
+          default: false
+        billable_online:
+          type: boolean
+          title: Billable Online
+          default: false
+        kind:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Kind
+        immobilieneinheit_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Immobilieneinheit Id
+        location_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location Id
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      title: ResourceCreateRequest
+    ResourcePatchRequest:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        used_in_services:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Used In Services
+        quantity:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Quantity
+        price_per_hour_cents:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Price Per Hour Cents
+        price_is_exact:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Price Is Exact
+        billable_online:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Billable Online
+        kind:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Kind
+        immobilieneinheit_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Immobilieneinheit Id
+        location_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location Id
+      additionalProperties: false
+      type: object
+      title: ResourcePatchRequest
+    ResourcesListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ResourceResponse'
+          type: array
+          title: Items
+        next_page_token:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Page Token
+      type: object
+      required:
+      - items
+      title: ResourcesListResponse
+      example:
+        items:
+        - id: r1
+          name: Room A
+    ServiceCreateRequest:
+      properties:
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        duration:
+          type: integer
+          maximum: 480.0
+          minimum: 15.0
+          title: Duration
+          default: 60
+        delivery_mode:
+          type: string
+          title: Delivery Mode
+          default: in_person
+        image:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Image
+        resource_ids:
+          items:
+            type: string
+          type: array
+          title: Resource Ids
+          default: []
+        price_cents:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Price Cents
+        price_is_exact:
+          type: boolean
+          title: Price Is Exact
+          default: false
+        billable_online:
+          type: boolean
+          title: Billable Online
+          default: false
+        location_ids:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Location Ids
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      title: ServiceCreateRequest
+    ServicePatchRequest:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        duration:
+          anyOf:
+          - type: integer
+            maximum: 480.0
+            minimum: 15.0
+          - type: 'null'
+          title: Duration
+        delivery_mode:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Delivery Mode
+        image:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Image
+        resource_ids:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Resource Ids
+        price_cents:
+          anyOf:
+          - type: integer
+            minimum: 0.0
+          - type: 'null'
+          title: Price Cents
+        price_is_exact:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Price Is Exact
+        billable_online:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Billable Online
+        location_ids:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Location Ids
+      additionalProperties: false
+      type: object
+      title: ServicePatchRequest
+    ServicesListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ServiceResponse'
+          type: array
+          title: Items
+        next_page_token:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Page Token
+      type: object
+      required:
+      - items
+      title: ServicesListResponse
+      example:
+        items:
+        - description: Relax
+          id: s1
+          name: Massage
+    SettingsResponse:
+      properties:
+        appointment_defaults:
+          type: object
+          title: Appointment Defaults
+          default: {}
+        notifications:
+          type: object
+          title: Notifications
+          default: {}
+        timezone:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Timezone
+        locale:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Locale
+        country:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Country
+        business_hours:
+          type: object
+          title: Business Hours
+          default: {}
+        branding:
+          type: object
+          title: Branding
+          default: {}
+        mcp_enabled:
+          type: boolean
+          title: Mcp Enabled
+          default: false
+        mcp_read_only:
+          type: boolean
+          title: Mcp Read Only
+          default: false
+        mcp_manage_enabled:
+          type: boolean
+          title: Mcp Manage Enabled
+          default: false
+        mcp_manage_read_only:
+          type: boolean
+          title: Mcp Manage Read Only
+          default: false
+      type: object
+      title: SettingsResponse
+    TeamMemberCreateRequest:
+      properties:
+        name:
+          type: string
+          title: Name
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+        bio:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Bio
+        assigned_service:
+          items:
+            type: string
+          type: array
+          title: Assigned Service
+          default: []
+        working_days:
+          items:
+            type: object
+          type: array
+          title: Working Days
+          default: []
+        role:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Role
+        active:
+          type: boolean
+          title: Active
+          default: true
+        location_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location Id
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      title: TeamMemberCreateRequest
+    TeamMemberPatchRequest:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+        bio:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Bio
+        assigned_service:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Assigned Service
+        working_days:
+          anyOf:
+          - items:
+              type: object
+            type: array
+          - type: 'null'
+          title: Working Days
+        role:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Role
+        active:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Active
+        location_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location Id
+      additionalProperties: false
+      type: object
+      title: TeamMemberPatchRequest
+    TeamMemberResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+        bio:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Bio
+        assigned_service:
+          items:
+            type: string
+          type: array
+          title: Assigned Service
+          default: []
+        working_days:
+          items:
+            type: object
+          type: array
+          title: Working Days
+          default: []
+        role:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Role
+        active:
+          type: boolean
+          title: Active
+          default: true
+        location_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location Id
+      type: object
+      required:
+      - id
+      title: TeamMemberResponse
+    TeamMembersListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/TeamMemberResponse'
+          type: array
+          title: Items
+        next_page_token:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Page Token
+      type: object
+      required:
+      - items
+      title: TeamMembersListResponse
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    ManageAppointmentRescheduleRequest:
+      properties:
+        start_time:
+          type: string
+          title: Start Time
+      additionalProperties: false
+      type: object
+      required:
+      - start_time
+      title: AppointmentRescheduleRequest
+    ManageAppointmentResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        service_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Service Id
+        team_member_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Team Member Id
+        status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+        start_time:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Start Time
+        end_time:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: End Time
+          description: 'End of the blocked window: start plus service duration plus pause. Kept for compatibility;
+            equal to blocking_end_time.'
+        contact_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Contact Name
+        contact_email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Contact Email
+        contact_phone_number:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Contact Phone Number
+        attendance_status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Attendance Status
+        attendance_marked_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Attendance Marked At
+        attendance_marked_by_user_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Attendance Marked By User Id
+        blocking_end_time:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Blocking End Time
+          description: 'End of the blocked window: start plus service duration plus pause. This is when the slot
+            is free again.'
+          readOnly: true
+      type: object
+      required:
+      - id
+      - blocking_end_time
+      title: AppointmentResponse
+    ManageResourceResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        used_in_services:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Used In Services
+        location_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location Id
+        quantity:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Quantity
+        price_per_hour_cents:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Price Per Hour Cents
+        price_state:
+          type: string
+          enum:
+          - none
+          - indicative
+          - exact
+          title: Price State
+          default: none
+        price_is_exact:
+          type: boolean
+          title: Price Is Exact
+          default: false
+        billable_online:
+          type: boolean
+          title: Billable Online
+          default: false
+        kind:
+          anyOf:
+          - type: string
+            enum:
+            - room
+            - equipment
+            - vehicle
+          - type: 'null'
+          title: Kind
+        immobilieneinheit_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Immobilieneinheit Id
+      type: object
+      required:
+      - id
+      title: ResourceResponse
+      description: 'A resource as the management API returns it: the shared resource fields plus its price
+
+        state and its classification as a room, a piece of equipment or a vehicle, which the
+
+        organisation''s platform tax reporting (PStTG, the German Platform Tax Transparency Act)
+
+        uses.'
+    ManageServiceResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        image:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Image
+        duration:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Duration
+        pause_duration:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Pause Duration
+        blocking_duration:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Blocking Duration
+        resource_ids:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Resource Ids
+        location_ids:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Location Ids
+        price_cents:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Price Cents
+        price_state:
+          type: string
+          enum:
+          - none
+          - indicative
+          - exact
+          title: Price State
+          default: none
+        delivery_mode:
+          anyOf:
+          - type: string
+            enum:
+            - in_person
+            - video
+          - type: 'null'
+          title: Delivery Mode
+          default: in_person
+        price_is_exact:
+          type: boolean
+          title: Price Is Exact
+          default: false
+        billable_online:
+          type: boolean
+          title: Billable Online
+          default: false
+      type: object
+      required:
+      - id
+      title: ServiceResponse
+      description: 'Manage-API service response.
+
+
+        Adds the video-appointments delivery_mode field and the price-state model
+
+        to the shared service response, so a service''s mode and its price state
+
+        round-trip through the manage API.'
+    ResourceResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        used_in_services:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Used In Services
+        location_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Location Id
+        quantity:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Quantity
+        price_per_hour_cents:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Price Per Hour Cents
+        price_state:
+          type: string
+          enum:
+          - exact
+          - from
+          - none
+          title: Price State
+          description: 'Whether the amount beside it is the price: ''exact'' (a fixed price), ''from'' (a starting
+            price; the final price can be higher) or ''none'' (no price). Never show a ''from'' amount as the price.'
+          default: none
+      type: object
+      required:
+      - id
+      title: ResourceResponse
+    ServiceResponse:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        image:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Image
+        duration:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Duration
+        pause_duration:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Pause Duration
+        blocking_duration:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Blocking Duration
+        resource_ids:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Resource Ids
+        location_ids:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Location Ids
+        price_cents:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Price Cents
+        price_state:
+          type: string
+          enum:
+          - exact
+          - from
+          - none
+          title: Price State
+          description: 'Whether the amount beside it is the price: ''exact'' (a fixed price), ''from'' (a starting
+            price; the final price can be higher) or ''none'' (no price). Never show a ''from'' amount as the price.'
+          default: none
+      type: object
+      required:
+      - id
+      title: ServiceResponse
+  securitySchemes:
+    oauth_client_credentials:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/token
+          scopes:
+            manage:organization:read: Read organization settings
+            manage:organization:write: Update organization settings
+            manage:team:read: Read team members
+            manage:team:write: Manage team members
+            manage:services:read: Read services
+            manage:services:write: Manage services
+            manage:resources:read: Read resources
+            manage:resources:write: Manage resources
+            manage:appointments:read: Read appointments
+            manage:appointments:write: Manage appointments
+            manage:settings:read: Read settings
+            manage:settings:write: Manage settings
+            manage:api_clients:read: Read API clients
+            manage:api_clients:write: Manage API clients
