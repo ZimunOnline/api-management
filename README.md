@@ -4,7 +4,7 @@ Documentation and OpenAPI spec for managing a [Zimun](https://zimun.online) busi
 
 There are **no client libraries** here yet. Use the spec with your own HTTP client or code generator. For booking appointments, see [api-booking](https://github.com/ZimunOnline/api-booking).
 
-The API is part of the **Pro and Advanced** plans.
+The API is part of the **Pro** plan.
 
 ## Contents
 

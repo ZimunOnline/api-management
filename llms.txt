@@ -1,6 +1,6 @@
 # Zimun management API
 
-> REST API for managing a Zimun organization: team, services, resources, appointments, settings, API keys. Base https://api.zimun.online/api/v1/manage, OAuth client credentials. Pro and Advanced plans. Server-side only.
+> REST API for managing a Zimun organization: team, services, resources, appointments, settings, API keys. Base https://api.zimun.online/api/v1/manage, OAuth client credentials. Pro plan. Server-side only.
 
 Deletes are permanent; cancel and reschedule email the customer. No idempotency key: read before retrying a write.
 
